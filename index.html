@@ -236,6 +236,32 @@ footer{background:#fff;border-top:1px solid var(--border);padding:20px 28px;disp
 .roi-strong{background:var(--green-dim);color:var(--green);}
 .roi-ok{background:var(--amber-dim);color:var(--amber);}
 .roi-weak{background:var(--red-dim);color:var(--red);}
+/* Section hide toggle */
+.sec-toggle-btn{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:600;color:var(--soft);background:#fff;border:1px solid var(--border2);border-radius:20px;padding:4px 12px;cursor:pointer;margin-left:12px;transition:all .15s;vertical-align:middle;}
+.sec-toggle-btn:hover{color:var(--red);border-color:var(--red-mid);}
+.sec-toggle-btn.hidden-state{color:var(--muted);background:var(--surface3);}
+.section-body{transition:opacity .2s;}
+.section-body.collapsed{display:none;}
+/* Sortable table headers */
+th.sortable{cursor:pointer;user-select:none;white-space:nowrap;}
+th.sortable:hover{color:var(--ink);}
+th.sortable::after{content:' ⇅';font-size:8px;color:var(--muted);opacity:.6;}
+th.sortable.asc::after{content:' ↑';color:var(--blue);opacity:1;}
+th.sortable.desc::after{content:' ↓';color:var(--blue);opacity:1;}
+/* Paste input area */
+.paste-input-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.paste-input-label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:7px;}
+.paste-input-label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--amber);}
+.paste-textarea{width:100%;height:90px;border:1px dashed var(--border2);border-radius:8px;padding:10px 12px;font-family:'DM Sans',sans-serif;font-size:11px;color:var(--ink2);background:var(--surface3);resize:vertical;outline:none;transition:border-color .15s;}
+.paste-textarea:focus{border-color:var(--blue);background:#fff;}
+.paste-btn{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;font-size:11px;font-weight:600;padding:7px 16px;border-radius:8px;border:none;cursor:pointer;margin-top:8px;transition:opacity .15s;}
+.paste-btn:hover{opacity:.88;}
+.paste-hint{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.6;}
+/* Flat-fee positive ROI row */
+tr.roi-positive{background:#f0fdf4;}
+tr.roi-positive:hover{background:#dcfce7;}
+tr.roi-positive td{color:var(--green)!important;}
+tr.roi-positive td.r{color:var(--green)!important;}
 </style>
 </head>
 <body>
@@ -251,7 +277,7 @@ const D = {
   "last_updated": "May 04, 2026",
   "days_elapsed": 30,
   "days_in_month": 30,
-  "highlights": "April is tracking in line with historic early-month patterns - $8,927 banked in the first 12 days, with W3 and W4 still ahead. Active affiliates hit 464, up 145% vs March, and 1,590 samples have been deployed - the highest single-month total to date. 70 flat-fee videos are contracted and pending posting. The pipeline heading into May is the strongest it has been since launch.",
+  "highlights": "",
   "pill1_text": "GMV Overview",
   "pill2_text": "Top Creators & Videos",
   "pill3_text": "Samples Analytics",
@@ -850,45 +876,45 @@ const D = {
   ],
   "sample_products": [
     [
-      "AM/PM Exclusive Pads Bundle",
-      "https://i.ibb.co/vxKH7xmn/mapm.jpg",
-      778,
-      876,
+      "Sima Japanese Exfoliating Shower Towel",
+      "https://i.ibb.co/8wWzMLc/shower.jpg",
+      0,
+      0,
       null
     ],
     [
-      "Sensitive Skin Full Routine Bundle",
-      "https://i.ibb.co/YBDgXj2X/sens.jpg",
-      660,
-      617,
-      "Apr 6"
-    ],
-    [
-      "Body Bumps Exclusive Bundle",
-      "https://i.ibb.co/hRxPh2ST/bumps.jpg",
-      600,
-      893,
+      "Sima Japanese Exfoliating Shower Towel Trio",
+      "https://i.ibb.co/0R7bPJDL/trio.jpg",
+      0,
+      0,
       null
     ],
     [
-      "FAB Cleanse + Exfoliate Duo",
-      "https://i.ibb.co/cKW0BdZZ/cleanse.jpg",
-      142,
-      250,
+      "Sima Disposable Face Towels 50 Count XL",
+      "https://i.ibb.co/svsyGt9D/sima50.jpg",
+      0,
+      0,
       null
     ],
     [
-      "Ingrown Hair + KP Bump Eraser Bundle",
-      "https://i.ibb.co/9kZkmFy0/ing.jpg",
-      128,
-      250,
+      "Sima Face Exfoliating Towel",
+      "https://i.ibb.co/YT203C5q/simafacew.jpg",
+      0,
+      0,
       null
     ],
     [
-      "Hydrating Pillow Pads and 2oz URC Bundle",
-      "https://i.ibb.co/RTwDMh1H/pillow.jpg",
-      111,
-      250,
+      "Sima Hydrating Body Lotion",
+      "https://i.ibb.co/B567JMPy/bodylotion.jpg",
+      0,
+      0,
+      null
+    ],
+    [
+      "Sima Charcoal Body Wash",
+      "https://i.ibb.co/v4hYHPq3/simawash.jpg",
+      0,
+      0,
       null
     ]
   ],
@@ -1004,8 +1030,8 @@ const D = {
       null
     ]
   ],
-  "summary_hero_title": "April is building - 464 active affiliates and 1,590 samples deployed point to a strong May.",
-  "summary_hero_body": "GMV is pacing early - but this account consistently delivers 67% of monthly revenue in weeks 3 and 4. Active affiliates are up 145%, 1,590 samples are deployed with a 4-6 week conversion window, and 70 flat-fee videos are pending. The investments are in place.",
+  "summary_hero_title": "April 2026 closed — 34 active affiliates, 24 samples deployed, and $6,107 GMV",
+  "summary_hero_body": "Month closed at $6,107. Active affiliates are down 65% vs Mar '26, with 34 creators posting out of 241 enrolled — a 14% activation rate. 24 samples were deployed (140% more than last month — 9 videos posted, 3 sales), and 8 flat-fee creators were contracted. The pipeline built this month will translate into GMV over the next 4–6 weeks.",
   "summary_hero_action": "Focus this week: chase flat-fee posting timelines and fast-track sample follow-ups",
   "summary_stats": [
     [
@@ -1026,10 +1052,7 @@ const D = {
     ]
   ],
   "hidden_cols": {
-    "creators_cols": [
-      "Views",
-      "GPM"
-    ],
+    "creators_cols": [],
     "videos_cols": [],
     "products_cols": [],
     "samples_cols": [],
@@ -1171,7 +1194,11 @@ const D = {
 
 <!-- KPI -->
 <div class="section" id="kpi">
-  <div class="sec-label">Results  -  what's happening now</div>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+    <div class="sec-label" style="margin-bottom:0;">Results  -  what's happening now</div>
+    <button class="sec-toggle-btn" onclick="toggleSection('kpi')">Hide section</button>
+  </div>
+  <div class="section-body" id="kpi-body">
   <div class="sec-title" id="kpi-title"></div>
   <div class="sec-sub" id="kpi-sub"></div>
 
@@ -1219,57 +1246,110 @@ const D = {
   </div>
   <div style="font-size:12px;color:var(--soft);margin-bottom:16px;">These are investments made this month. The GMV impact arrives 4-6 weeks later  -  not current-month underperformance.</div>
   <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);" id="pipeline-kpis"></div>
+  </div>
 </div>
 
 <!-- TOP CREATORS -->
 <div class="section" id="creators">
-  <div class="sec-label">Creator Performance</div>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+    <div class="sec-label" style="margin-bottom:0;">Creator Performance</div>
+    <button class="sec-toggle-btn" onclick="toggleSection('creators')">Hide section</button>
+  </div>
+  <div class="section-body" id="creators-body">
   <div class="sec-title">Top 20 Creators This Month</div>
   <div class="sec-sub">Top 5 featured - remaining 15 in table below.</div>
   <div class="creator-grid" id="creator-cards"></div>
   <div id="creators-insight" style="background:#fff;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 10px;font-size:12px;line-height:1.8;color:var(--ink2);box-shadow:0 1px 4px rgba(0,0,0,.04);"><span style="font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:5px;">Insight</span><span id="creators-insight-text"></span></div>
   <div class="sub-label">Creators 6-20</div>
   <div class="table-wrap">
-    <table class="vtable">
-      <thead><tr><th>#</th><th>Creator</th><th>Type</th><th class="r">GMV</th><th class="r">Orders</th><th class="r">Product Views</th><th class="r">GPM</th><th class="r">Videos</th><th class="r">Commission</th></tr></thead>
+    <table class="vtable" id="creators-table">
+      <thead><tr>
+        <th>#</th><th>Creator</th><th>Type</th>
+        <th class="r sortable" data-col="3" data-table="creators-table">GMV</th>
+        <th class="r sortable" data-col="4" data-table="creators-table">Orders</th>
+        <th class="r sortable" data-col="5" data-table="creators-table">Videos</th>
+        <th class="r sortable" data-col="6" data-table="creators-table">Commission</th>
+      </tr></thead>
       <tbody id="creators-tbody"></tbody>
     </table>
   </div>
   <button class="expand-btn" id="creators-btn" onclick="toggleTable('creators','15 creators')"><span id="creators-btn-text">Show all 15 creators</span><span class="arrow">v</span></button>
+  </div>
 </div>
 
 <!-- TOP VIDEOS -->
 <div class="section" id="videos">
-  <div class="sec-label">Content</div>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+    <div class="sec-label" style="margin-bottom:0;">Content</div>
+    <button class="sec-toggle-btn" onclick="toggleSection('videos')">Hide section</button>
+  </div>
+  <div class="section-body" id="videos-body">
   <div class="sec-title">Top 20 Videos by GMV</div>
   <div class="sec-sub">Top 5 featured - remaining 15 in table below.</div>
   <div class="top5-grid" id="video-cards"></div>
   <div id="videos-insight" style="background:#fff;border:1px solid var(--border);border-left:3px solid var(--purple);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 10px;font-size:12px;line-height:1.8;color:var(--ink2);box-shadow:0 1px 4px rgba(0,0,0,.04);"><span style="font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--purple);display:block;margin-bottom:5px;">Insight</span><span id="videos-insight-text"></span></div>
   <div class="sub-label">Videos 6-20</div>
   <div class="table-wrap">
-    <table class="vtable">
-      <thead><tr><th>#</th><th>Creator</th><th>Type</th><th>Caption</th><th>Posted</th><th class="r">GMV</th><th class="r">Orders</th><th class="r">Views</th><th class="r">GPM</th><th></th></tr></thead>
+    <table class="vtable" id="videos-table">
+      <thead><tr>
+        <th>#</th><th>Creator</th><th>Type</th><th>Caption</th><th>Posted</th>
+        <th class="r sortable" data-col="5" data-table="videos-table">GMV</th>
+        <th class="r sortable" data-col="6" data-table="videos-table">Orders</th>
+        <th class="r sortable" data-col="7" data-table="videos-table">Views</th>
+        <th class="r sortable" data-col="8" data-table="videos-table">GPM</th>
+        <th></th>
+      </tr></thead>
       <tbody id="videos-tbody"></tbody>
     </table>
   </div>
   <button class="expand-btn" id="videos-btn" onclick="toggleTable('videos','15 videos')"><span id="videos-btn-text">Show all 15 videos</span><span class="arrow">v</span></button>
+  </div>
 </div>
 
 <!-- SAMPLES -->
 <div class="section" id="samples">
-  <div class="sec-label">Sample Programme</div>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+    <div class="sec-label" style="margin-bottom:0;">Sample Programme</div>
+    <button class="sec-toggle-btn" onclick="toggleSection('samples')">Hide section</button>
+  </div>
+  <div class="section-body" id="samples-body">
   <div class="sec-title" id="samples-title"></div>
-  <div class="sec-sub">Full journey from sample sent -> video posted -> sale converted.</div>
+  <div class="sec-sub">Full journey from sample sent → video posted → sale converted.</div>
+
+  <div class="paste-input-wrap">
+    <div class="paste-input-label">Paste samples data from spreadsheet</div>
+    <textarea class="paste-textarea" id="samples-paste" placeholder="Paste columns: Product Name | Image URL | Sent | Target | Goal Reached Date (tab or comma separated, one row per product)"></textarea>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button class="paste-btn" onclick="parseSampleProducts()">Load Data</button>
+      <div class="paste-hint">Columns: Product Name · Image URL · Sent · Target · Goal Reached Date (leave blank if not reached)</div>
+    </div>
+  </div>
+
   <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:0;margin-bottom:28px;" id="sample-funnel"></div>
   <div id="samples-insight" style="background:#fff;border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 22px;font-size:12px;line-height:1.8;color:var(--ink2);box-shadow:0 1px 4px rgba(0,0,0,.04);"><span style="font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:5px;">Insight & Takeaway</span><span id="samples-insight-text"></span></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;" id="sample-products"></div>
+  </div>
 </div>
 
 <!-- PRODUCTS -->
 <div class="section" id="products">
-  <div class="sec-label">Products</div>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+    <div class="sec-label" style="margin-bottom:0;">Products</div>
+    <button class="sec-toggle-btn" onclick="toggleSection('products')">Hide section</button>
+  </div>
+  <div class="section-body" id="products-body">
   <div class="sec-title">Top Products This Month</div>
   <div class="sec-sub">Ranked by GMV. Bundle products tagged in purple.</div>
+
+  <div class="paste-input-wrap">
+    <div class="paste-input-label">Paste products data from spreadsheet</div>
+    <textarea class="paste-textarea" id="products-paste" placeholder="Paste columns: Product Name | Product ID | Is Bundle (true/false) | GMV This Month | GMV Last Month | Orders (tab or comma separated, one row per product)"></textarea>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button class="paste-btn" onclick="parseProducts()">Load Data</button>
+      <div class="paste-hint">Columns: Product Name · Product ID · Bundle? · GMV This Month · GMV Last Month · Orders</div>
+    </div>
+  </div>
+
   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px;" id="product-scards"></div>
   <div id="products-insight" style="background:#fff;border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:14px 18px;margin-bottom:16px;font-size:12px;line-height:1.8;color:var(--ink2);box-shadow:0 1px 4px rgba(0,0,0,.04);"><span style="font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:5px;">Insight & Takeaway</span><span id="products-insight-text"></span></div>
   <div class="table-wrap">
@@ -1282,25 +1362,52 @@ const D = {
     </table>
     <button class="expand-btn" id="products-btn" onclick="toggleProducts()"><span id="products-btn-text">Show all 10 products</span><span class="arrow">v</span></button>
   </div>
+  </div>
 </div>
 
 <!-- FLAT FEE -->
 <div class="section" id="flatfee">
-  <div class="sec-label">Flat-Fee Creators</div>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+    <div class="sec-label" style="margin-bottom:0;">Flat-Fee Creators</div>
+    <button class="sec-toggle-btn" onclick="toggleSection('flatfee')">Hide section</button>
+  </div>
+  <div class="section-body" id="flatfee-body">
   <div class="sec-title" id="flatfee-title"></div>
   <div class="sec-sub">Manual entries. Cost per video = total payment / videos.</div>
+
+  <div class="paste-input-wrap">
+    <div class="paste-input-label">Paste flat-fee data from spreadsheet</div>
+    <textarea class="paste-textarea" id="flatfee-paste" placeholder="Paste columns: Creator Handle | Month | Videos | Total Payment | Cost/Video | GMV Generated | Notes (tab or comma separated, one row per creator)"></textarea>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button class="paste-btn" onclick="parseFlatFee()">Load Data</button>
+      <div class="paste-hint">Columns: Creator Handle · Month · Videos · Total Payment · Cost/Video · GMV Generated · Notes</div>
+    </div>
+  </div>
+
   <div class="table-wrap">
-    <table class="fftable">
-      <thead><tr><th>Creator Handle</th><th>Month</th><th class="r">Videos</th><th class="r">Total Payment</th><th class="r">Cost / Video</th><th class="r">GMV Generated</th><th>Notes</th></tr></thead>
+    <table class="fftable" id="flatfee-table">
+      <thead><tr>
+        <th>Creator Handle</th><th>Month</th>
+        <th class="r sortable" data-col="2" data-table="flatfee-table">Videos</th>
+        <th class="r sortable" data-col="3" data-table="flatfee-table">Total Payment</th>
+        <th class="r sortable" data-col="4" data-table="flatfee-table">Cost / Video</th>
+        <th class="r sortable" data-col="5" data-table="flatfee-table">GMV Generated</th>
+        <th>Notes</th>
+      </tr></thead>
       <tbody id="flatfee-tbody"></tbody>
     </table>
   </div>
   <div id="flatfee-insight" style="background:#fff;border:1px solid var(--border);border-left:3px solid var(--red);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:16px;font-size:12px;line-height:1.8;color:var(--ink2);box-shadow:0 1px 4px rgba(0,0,0,.04);"><span style="font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:5px;">Insight & Takeaway</span><span id="flatfee-insight-text"></span></div>
+  </div>
 </div>
 
 <!-- PAID ADS + PROMOTIONS (SIDE BY SIDE) -->
 <div class="section" id="paidpromo">
-  <div class="sec-label">Paid Media &amp; Promotions</div>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+    <div class="sec-label" style="margin-bottom:0;">Paid Media &amp; Promotions</div>
+    <button class="sec-toggle-btn" onclick="toggleSection('paidpromo')">Hide section</button>
+  </div>
+  <div class="section-body" id="paidpromo-body">
   <div class="sec-title">Paid Ads &amp; Promotions</div>
   <div class="sec-sub">Paid ad spend efficiency and active promotion performance. MoM comparison for paid, ROI breakdown for each promo.</div>
   <div class="pp-grid">
@@ -1345,11 +1452,16 @@ const D = {
       <div class="pp-panel-foot" id="promo-foot"></div>
     </div>
   </div>
+  </div>
 </div>
 
 <!-- TRENDS -->
 <div class="section" id="trends">
-  <div class="sec-label">Monthly Trends</div>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+    <div class="sec-label" style="margin-bottom:0;">Monthly Trends</div>
+    <button class="sec-toggle-btn" onclick="toggleSection('trends')">Hide section</button>
+  </div>
+  <div class="section-body" id="trends-body">
   <div class="sec-title">6-Month Rolling Performance</div>
   <div class="sec-sub">Current month shown as partial + projected end-of-month.</div>
   <div class="chart-wrap">
@@ -1358,20 +1470,21 @@ const D = {
       <div class="chart-badge">6-month view</div>
     </div>
     <div class="chart-body">
-      <div style="display:flex;gap:18px;margin-bottom:12px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--soft);"><div style="width:12px;height:12px;border-radius:2px;background:#0a9e83;"></div>Closed month</div>
-        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--soft);"><div style="width:12px;height:12px;border-radius:2px;background:rgba(10,158,131,0.4);"></div>Current month (partial)</div>
-        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--soft);"><div style="width:12px;height:12px;border-radius:2px;background:rgba(26,111,212,0.2);border:1.5px dashed #1a6fd4;"></div>Projected EOMonth</div>
-      </div>
+      <div id="trend-legend" style="display:flex;gap:18px;margin-bottom:12px;flex-wrap:wrap;"></div>
       <div class="chart-canvas-wrap"><canvas id="trendChart" role="img" aria-label="6-month GMV trend">6-month GMV</canvas></div>
     </div>
   </div>
   <div id="trends-insight" style="background:#fff;border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:16px;font-size:12px;line-height:1.8;color:var(--ink2);box-shadow:0 1px 4px rgba(0,0,0,.04);"><span style="font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:5px;">Insight & Takeaway</span><span id="trends-insight-text"></span></div>
+  </div>
 </div>
 
 <!-- SUMMARY -->
 <div class="section" id="summary">
-  <div class="sec-label">Summary</div>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+    <div class="sec-label" style="margin-bottom:0;">Summary</div>
+    <button class="sec-toggle-btn" onclick="toggleSection('summary')">Hide section</button>
+  </div>
+  <div class="section-body" id="summary-body">
   <div class="sec-title">Key Takeaways</div>
   <div class="sec-sub">Hero insight + supporting findings with recommended actions.</div>
   <div class="hero-takeaway">
@@ -1382,6 +1495,7 @@ const D = {
     <div class="hero-stats-t" id="sum-stats"></div>
   </div>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;" id="insight-cards"></div>
+  </div>
 </div>
 
 </div>
@@ -1406,6 +1520,56 @@ const obs=new IntersectionObserver(entries=>{
 ['overview','kpi','creators','videos','samples','products','flatfee','paidpromo','trends','summary'].forEach(id=>{
   const el=document.getElementById(id);if(el)obs.observe(el);
 });
+
+/* -- SECTION HIDE TOGGLE ---------------------------------- */
+function toggleSection(id){
+  const body=document.getElementById(id+'-body');
+  const btn=document.querySelector(`#${id} .sec-toggle-btn`);
+  if(!body||!btn)return;
+  const isCollapsed=body.classList.toggle('collapsed');
+  btn.textContent=isCollapsed?'Show section':'Hide section';
+  btn.classList.toggle('hidden-state',isCollapsed);
+}
+
+/* -- SORTABLE TABLES -------------------------------------- */
+function makeTableSortable(){
+  document.querySelectorAll('th.sortable').forEach(th=>{
+    th.addEventListener('click',()=>{
+      const tableId=th.dataset.table;
+      const col=parseInt(th.dataset.col);
+      const tbody=document.querySelector(`#${tableId} tbody`);
+      if(!tbody)return;
+      const isAsc=th.classList.contains('asc');
+      // Reset all headers in this table
+      document.querySelectorAll(`#${tableId} th.sortable`).forEach(h=>h.classList.remove('asc','desc'));
+      th.classList.add(isAsc?'desc':'asc');
+      const dir=isAsc?-1:1;
+      const rows=Array.from(tbody.querySelectorAll('tr'));
+      rows.sort((a,b)=>{
+        const av=a.cells[col]?.textContent.replace(/[$,%↑↓^v\s+]/g,'').replace(/,/g,'').trim()||'';
+        const bv=b.cells[col]?.textContent.replace(/[$,%↑↓^v\s+]/g,'').replace(/,/g,'').trim()||'';
+        const an=parseFloat(av),bn=parseFloat(bv);
+        if(!isNaN(an)&&!isNaN(bn))return(an-bn)*dir;
+        return av.localeCompare(bv)*dir;
+      });
+      rows.forEach(r=>tbody.appendChild(r));
+    });
+  });
+}
+
+/* -- NUMBER HELPERS --------------------------------------- */
+// Strip commas and $ so "1,000" or "$1,000" parse correctly
+function parseNum(v){
+  if(v===null||v===undefined||v==='')return 0;
+  return parseFloat(String(v).replace(/[$,]/g,''))||0;
+}
+// Auto-prefix @ on creator handles
+function atHandle(h){
+  if(!h)return h;
+  h=String(h).trim();
+  return h.startsWith('@')?h:'@'+h;
+}
+
 function toggleTable(name,label){
   const rows=document.querySelectorAll(`#${name}-tbody .collapsible-row`);
   const btn=document.getElementById(`${name}-btn`);
@@ -1424,6 +1588,7 @@ function toggleProducts(){
   document.getElementById('products-btn-text').textContent=isOpen?'Show all 10 products':'Collapse';
 }
 function momBadge(cur,prev){
+  cur=parseNum(cur);prev=parseNum(prev);
   if(!prev)return`<span class="mom-badge neu">-> New</span>`;
   const v=((cur-prev)/prev*100).toFixed(1);
   return`<span class="mom-badge ${v>=0?'up':'dn'}">${v>=0?'^':'v'} ${v>=0?'+':''}${v}%</span>`;
@@ -1435,6 +1600,85 @@ const AV=[
   {c:'var(--blue)',b:'var(--blue-mid)',bg:'var(--blue-dim)'},
   {c:'var(--purple)',b:'var(--purple-mid)',bg:'var(--purple-dim)'},
 ];
+
+/* -- PASTE PARSERS ---------------------------------------- */
+function splitRow(row){
+  // Split by tab first, fall back to comma
+  return row.includes('\t')?row.split('\t'):row.split(',');
+}
+
+function renderProducts(data){
+  // data = array of [name, pid, bundle, gmv, lastGmv, orders]
+  D.products=data;
+  document.getElementById('products-tbody').innerHTML='';
+  document.getElementById('product-scards').innerHTML='';
+  buildProducts();
+  buildProductsInsight();
+}
+function parseProducts(){
+  const raw=document.getElementById('products-paste').value.trim();
+  if(!raw)return;
+  const rows=raw.split('\n').filter(r=>r.trim());
+  const data=rows.map(r=>{
+    const cols=splitRow(r);
+    const name=(cols[0]||'').trim();
+    const pid=(cols[1]||'').trim();
+    const bundle=(cols[2]||'').trim().toLowerCase()==='true';
+    const gmv=parseNum(cols[3]);
+    const lastGmv=parseNum(cols[4]);
+    const orders=parseNum(cols[5]);
+    return[name,pid,bundle,gmv,lastGmv,orders];
+  });
+  renderProducts(data);
+  document.getElementById('products-paste').value='';
+}
+
+function renderSampleProducts(data){
+  D.sample_products=data;
+  document.getElementById('sample-products').innerHTML='';
+  buildSampleProducts();
+}
+function parseSampleProducts(){
+  const raw=document.getElementById('samples-paste').value.trim();
+  if(!raw)return;
+  const rows=raw.split('\n').filter(r=>r.trim());
+  const data=rows.map(r=>{
+    const cols=splitRow(r);
+    const name=(cols[0]||'').trim();
+    const img=(cols[1]||'').trim();
+    const sent=parseNum(cols[2]);
+    const tgt=parseNum(cols[3]);
+    const reached=(cols[4]||'').trim()||null;
+    return[name,img,sent,tgt,reached];
+  });
+  renderSampleProducts(data);
+  document.getElementById('samples-paste').value='';
+}
+
+function renderFlatFee(data){
+  D.flat_fee=data;
+  document.getElementById('flatfee-tbody').innerHTML='';
+  buildFlatFee();
+  buildFlatFeeInsight();
+}
+function parseFlatFee(){
+  const raw=document.getElementById('flatfee-paste').value.trim();
+  if(!raw)return;
+  const rows=raw.split('\n').filter(r=>r.trim());
+  const data=rows.map(r=>{
+    const cols=splitRow(r);
+    const handle=atHandle((cols[0]||'').trim());
+    const month=(cols[1]||'').trim();
+    const vids=parseNum(cols[2]);
+    const pay=parseNum(cols[3]);
+    const cpv=parseNum(cols[4]);
+    const gmv=parseNum(cols[5]);
+    const notes=(cols[6]||'').trim();
+    return[handle,month,vids,pay,cpv,gmv,notes];
+  });
+  renderFlatFee(data);
+  document.getElementById('flatfee-paste').value='';
+}
 
 /* -- BUILD ------------------------------------------------- */
 document.getElementById('nav-logo').textContent=D.agency[0];
@@ -1448,7 +1692,32 @@ document.getElementById('pill1').textContent=D.pill1_text;
 document.getElementById('pill2').textContent=D.pill2_text;
 document.getElementById('pill3').textContent=D.pill3_text;
 document.getElementById('pill4').textContent=D.pill4_text;
-document.getElementById('highlights').textContent=D.highlights;
+/* Highlights - built from real data, never from D.highlights hardcoded text */
+(function(){
+  const gmvTotal_h=(D.w1_gmv||0)+(D.w2_gmv||0)+(D.w3_gmv||0)+(D.w4_gmv||0);
+  const isClosed_h=(D.current_week||0)===0;
+  const affMom=D.active_affiliates_last?((D.active_affiliates-D.active_affiliates_last)/D.active_affiliates_last*100).toFixed(0):null;
+  const prevMonth=D.trends&&D.trends.length>=2?D.trends[D.trends.length-2]:null;
+  const prevMonthName=prevMonth?prevMonth[0]:'last month';
+  const ffPending=D.flatfee_videos-D.flatfee_posted;
+  const sampleMom=D.samples_last_month?((D.samples_sent-D.samples_last_month)/D.samples_last_month*100).toFixed(0):null;
+
+  let text=`${D.report_month} — $${gmvTotal_h.toLocaleString()} GMV banked${isClosed_h?' (month closed)':` with ${D.days_in_month-D.days_elapsed>0?D.days_in_month-D.days_elapsed+' days remaining':'all days elapsed'}`}. `;
+  text+=`Active affiliates: ${D.active_affiliates}${affMom?` (${parseFloat(affMom)>=0?'+':''}${affMom}% vs ${prevMonthName})`:''}. `;
+  text+=`${D.samples_sent} samples deployed this month${sampleMom?` — up ${sampleMom}% vs last month's ${D.samples_last_month}`:''}`;
+  if(D.samples_posted){text+=`, with ${D.samples_posted} videos posted and ${D.samples_converted} converting to $${D.samples_gmv.toLocaleString()} GMV so far`;}
+  text+=`. `;
+  if(D.flatfee_videos>0){
+    text+=`${D.flatfee_videos} flat-fee video${D.flatfee_videos===1?'':'s'} contracted`;
+    if(ffPending>0)text+=`, ${ffPending} still pending posting`;
+    text+=`. `;
+  }
+  if(D.gmv_last_month){
+    const mom=((gmvTotal_h-D.gmv_last_month)/D.gmv_last_month*100).toFixed(1);
+    text+=`GMV is ${parseFloat(mom)>=0?'up '+mom+'%':'down '+Math.abs(mom)+'%'} vs ${prevMonthName} ($${D.gmv_last_month.toLocaleString()}).`;
+  }
+  document.getElementById('highlights').textContent=text;
+})();
 const _cw=D.current_week||0;document.getElementById('kpi-title').textContent=D.report_month+(_cw>0?' - Week '+_cw+' in progress':' - Month closed');
 document.getElementById('kpi-sub').textContent=D.days_elapsed+' of '+D.days_in_month+' days elapsed - Last updated '+D.last_updated+' - Targets based on Dec-Mar historical pattern';
 document.getElementById('samples-title').textContent=`Samples Tracking  -  ${D.report_month}`;
@@ -1591,46 +1860,33 @@ const hc_p=D.hidden_cols.products_cols||[];
 const hc_s=D.hidden_cols.samples_cols||[];
 const hc_f=D.hidden_cols.flatfee_cols||[];
 
-// Update creator table header
-if(hc_c.length){
-  const cthead=document.querySelector('#creators .vtable thead tr');
-  if(cthead){
-    ['GMV','Orders','Views','GPM','Videos','Commission'].forEach(col=>{
-      if(hc_c.includes(col)){
-        [...cthead.querySelectorAll('th')].forEach(th=>{if(th.textContent.trim()===col)th.style.display='none';});
-      }
-    });
-  }
-}
 D.creators.forEach(([rank,name,handle,type,gmv,orders,views,gpm,vids,comm],i)=>{
+  const h=atHandle(handle);
   const av=AV[i%5];
   const initials=name.split(' ').map(w=>w[0]).slice(0,2).join('');
   const tag=type==='Flat-Fee'?'<span class="tag-flat">Flat-Fee</span>':'<span class="tag-comm">Commission</span>';
   if(i<5){
     const rkBg=i===0?'var(--red)':'var(--surface3)';
     const rkCol=i===0?'#fff':'var(--soft)';
+    // Fix #2: Remove Views and GPM from creator cards
     ccGrid.innerHTML+=`<div class="ccard">
       <div class="crank" style="background:${rkBg};color:${rkCol};">${rank}</div>
       <div class="ccard-top"><div class="cavatar" style="color:${av.c};border-color:${av.b};background:${av.bg};">${initials}</div>
-      <div><div class="cname">${name}</div><div class="chandle">${handle}</div></div></div>
+      <div><div class="cname">${name}</div><div class="chandle">${h}</div></div></div>
       ${tag}
       <div class="cstats">
         ${!hc_c.includes('GMV')?`<div><div class="cstat-label">GMV</div><div class="cstat-val">${gmv}</div></div>`:''}
         ${!hc_c.includes('Orders')?`<div><div class="cstat-label">Orders</div><div class="cstat-val">${orders}</div></div>`:''}
-        ${!hc_c.includes('Views')?`<div><div class="cstat-label">Views</div><div class="cstat-val">${views}</div></div>`:''}
-        ${!hc_c.includes('GPM')?`<div><div class="cstat-label">GPM</div><div class="cstat-val">${gpm}</div></div>`:''}
         ${!hc_c.includes('Videos')?`<div><div class="cstat-label">Videos</div><div class="cstat-val">${vids}</div></div>`:''}
         ${!hc_c.includes('Commission')?`<div><div class="cstat-label">Commission</div><div class="cstat-val">${comm}</div></div>`:''}
       </div></div>`;
   } else {
     const cls=i>=9?'collapsible-row hidden':'';
     ctb.innerHTML+=`<tr class="${cls}"><td><span class="trank">${rank}</span></td>
-      <td><span class="tcreator">${handle}</span><br><span style="font-size:10px;color:var(--soft);">${name}</span></td>
+      <td><span class="tcreator">${h}</span><br><span style="font-size:10px;color:var(--soft);">${name}</span></td>
       <td>${tag}</td>
       ${!hc_c.includes('GMV')?`<td class="gmv">${gmv}</td>`:''}
       ${!hc_c.includes('Orders')?`<td class="r">${orders}</td>`:''}
-      ${!hc_c.includes('Views')?`<td class="r">${views}</td>`:''}
-      ${!hc_c.includes('GPM')?`<td class="r">${gpm}</td>`:''}
       ${!hc_c.includes('Videos')?`<td class="r">${vids}</td>`:''}
       ${!hc_c.includes('Commission')?`<td class="r">${comm}</td>`:''}
       </tr>`;
@@ -1641,6 +1897,7 @@ D.creators.forEach(([rank,name,handle,type,gmv,orders,views,gpm,vids,comm],i)=>{
 const vcGrid=document.getElementById('video-cards');
 const vtb=document.getElementById('videos-tbody');
 D.videos.forEach(([rank,handle,type,caption,date,gmv,orders,views,gpm,url,thumb],i)=>{
+  const h=atHandle(handle);
   const tag=type==='Flat-Fee'?'<span class="tag-flat">Flat-Fee</span>':'<span class="tag-comm">Commission</span>';
   if(i<5){
     vcGrid.innerHTML+=`<div class="vcard">
@@ -1650,7 +1907,7 @@ D.videos.forEach(([rank,handle,type,caption,date,gmv,orders,views,gpm,url,thumb]
         <div class="vrank" style="background:${i===0?'var(--red)':'#9ca3af'};">${rank}</div>
       </div>
       <div class="vbody">
-        <div class="vcreator-row"><span class="vcreator">${handle}</span>${tag}</div>
+        <div class="vcreator-row"><span class="vcreator">${h}</span>${tag}</div>
         <div class="vtitle">${caption}</div>
         <div class="vstats">
           ${!hc_v.includes('GMV')?`<div><div class="vstat-label">GMV</div><div class="vstat-val" style="color:var(--red);">${gmv}</div></div>`:''}
@@ -1663,7 +1920,7 @@ D.videos.forEach(([rank,handle,type,caption,date,gmv,orders,views,gpm,url,thumb]
   } else {
     const cls=i>=9?'collapsible-row hidden':'';
     vtb.innerHTML+=`<tr class="${cls}"><td><span class="trank">${rank}</span></td>
-      <td><span class="tcreator">${handle}</span></td><td>${tag}</td>
+      <td><span class="tcreator">${h}</span></td><td>${tag}</td>
       <td><span class="ttitle">${caption}</span></td>
       <td><span class="tdate"> ${date}</span></td>
       <td class="gmv">${gmv}</td><td class="r">${orders}</td><td class="r">${views}</td><td class="r">${gpm}</td>
@@ -1710,51 +1967,85 @@ D.sample_products.forEach(([name,img,s,tgt,reached])=>{
     </div></div>`;
 });
 
-/* Products */
-const totalGMV=D.products.reduce((s,[,,,,g])=>s+g,0);
-const maxGMV=D.products[0][4];
-const bundleGMV=D.products.filter(p=>p[2]).reduce((s,p)=>s+p[4],0);
-const bundleLastGMV=D.products.filter(p=>p[2]).reduce((s,p)=>s+p[5],0);
-const sowThis=(bundleGMV/totalGMV*100).toFixed(1);
-document.getElementById('product-scards').innerHTML=`
-  <div class="scard"><div class="scard-accent" style="background:var(--red);"></div><div class="scard-label">Total Product GMV</div><div class="scard-val" style="color:var(--red);">$${Math.round(totalGMV).toLocaleString()}</div><div class="scard-sub">across all products</div></div>
-  <div class="scard"><div class="scard-accent" style="background:var(--teal);"></div><div class="scard-label">Total Orders</div><div class="scard-val" style="color:var(--teal);">${D.products.reduce((s,p)=>s+p[5],0).toLocaleString()}</div><div class="scard-sub">all products combined</div></div>
-  <div class="scard"><div class="scard-accent" style="background:var(--blue);"></div><div class="scard-label">Top Product Share</div><div class="scard-val" style="color:var(--blue);">${((D.products[0][4]/totalGMV)*100).toFixed(1)}%</div><div class="scard-sub">${D.products[0][0].slice(0,30)}...</div></div>
-  <div class="scard"><div class="scard-accent" style="background:var(--amber);"></div><div class="scard-label">Bundle GMV</div><div class="scard-val" style="color:var(--amber);">$${Math.round(bundleGMV).toLocaleString()}</div><div class="scard-sub">${D.products.filter(p=>p[2]).length} bundle products</div></div>
-  <div class="scard"><div class="scard-accent" style="background:var(--purple);"></div><div class="scard-label">Bundle SOW</div><div class="scard-val" style="color:var(--purple);">${sowThis}%</div><div class="scard-sub">of total shop GMV</div><div class="sow-prog-wrap"><div class="sow-prog-bar" style="width:${sowThis}%;"></div></div></div>`;
+/* Products - named function so paste can re-render */
+function buildProducts(){
+  const totalGMV=D.products.reduce((s,[,,,,g])=>s+parseNum(g),0);
+  const maxGMV=D.products[0]?parseNum(D.products[0][4]):1;
+  const bundleGMV=D.products.filter(p=>p[2]).reduce((s,p)=>s+parseNum(p[4]),0);
+  const sowThis=totalGMV?(bundleGMV/totalGMV*100).toFixed(1):'0';
+  const totalOrders=D.products.reduce((s,p)=>s+parseNum(p[5]),0);
+  document.getElementById('product-scards').innerHTML=`
+    <div class="scard"><div class="scard-accent" style="background:var(--red);"></div><div class="scard-label">Total Product GMV</div><div class="scard-val" style="color:var(--red);">$${Math.round(totalGMV).toLocaleString()}</div><div class="scard-sub">across all products</div></div>
+    <div class="scard"><div class="scard-accent" style="background:var(--teal);"></div><div class="scard-label">Total Orders</div><div class="scard-val" style="color:var(--teal);">${totalOrders.toLocaleString()}</div><div class="scard-sub">all products combined</div></div>
+    <div class="scard"><div class="scard-accent" style="background:var(--blue);"></div><div class="scard-label">Top Product Share</div><div class="scard-val" style="color:var(--blue);">${totalGMV?((parseNum(D.products[0][4])/totalGMV)*100).toFixed(1):0}%</div><div class="scard-sub">${D.products[0]?D.products[0][0].slice(0,30)+'...':''}</div></div>
+    <div class="scard"><div class="scard-accent" style="background:var(--amber);"></div><div class="scard-label">Bundle GMV</div><div class="scard-val" style="color:var(--amber);">$${Math.round(bundleGMV).toLocaleString()}</div><div class="scard-sub">${D.products.filter(p=>p[2]).length} bundle products</div></div>
+    <div class="scard"><div class="scard-accent" style="background:var(--purple);"></div><div class="scard-label">Bundle SOW</div><div class="scard-val" style="color:var(--purple);">${sowThis}%</div><div class="scard-sub">of total shop GMV</div><div class="sow-prog-wrap"><div class="sow-prog-bar" style="width:${sowThis}%;"></div></div></div>`;
+  const ptb=document.getElementById('products-tbody');
+  ptb.innerHTML='';
+  D.products.forEach(([name,pid,bundle,gmv,lastGmv,orders],i)=>{
+    gmv=parseNum(gmv);lastGmv=parseNum(lastGmv);orders=parseNum(orders);
+    const pct=totalGMV?(gmv/totalGMV*100).toFixed(1):0;
+    const barPct=maxGMV?(gmv/maxGMV*100).toFixed(1):0;
+    const cls=i>=5?'collapsible-row hidden':'';
+    const rkStyle=i===0?'background:var(--red);color:#fff;':i===1?'background:#9ca3af;color:#fff;':i===2?'background:#d97706;color:#fff;':'background:var(--surface3);color:var(--soft);';
+    ptb.innerHTML+=`<tr class="${cls}"><td class="c"><span class="prank" style="${rkStyle}">${i+1}</span></td>
+      <td><div class="prod-cell"><div>
+        <div class="prod-cell-name">${name}</div>
+        ${!hc_p.includes('Product ID')?`<div class="prod-cell-sku">${pid}</div>`:''}
+        ${bundle&&!hc_p.includes('Bundle')?'<div class="bundle-tag">[Bundle] Bundle</div>':''}
+      </div></div></td>
+      <td class="r" style="font-weight:700;color:${bundle?'var(--purple)':'var(--ink)'};">$${Math.round(gmv).toLocaleString()}</td>
+      <td><div class="gmv-bar-wrap"><div class="gmv-bar" style="width:${barPct}%;background:${bundle?'var(--purple)':i<3?'var(--red)':'var(--border2)'};"></div></div></td>
+      <td class="c"><span style="font-size:11px;font-weight:600;color:${parseFloat(pct)>=20?'var(--red)':parseFloat(pct)>=10?'var(--amber)':'var(--soft)'};">${pct}%</span></td>
+      ${!hc_p.includes('Orders')?`<td class="r">${orders}</td>`:''}
+      ${!hc_p.includes('GMV Last Month')?`<td class="c">${momBadge(gmv,lastGmv)}</td>`:''}
+      </tr>`;
+  });
+}
+buildProducts();
 
-const ptb=document.getElementById('products-tbody');
-D.products.forEach(([name,pid,bundle,gmv,lastGmv,orders],i)=>{
-  const pct=(gmv/totalGMV*100).toFixed(1);
-  const barPct=(gmv/maxGMV*100).toFixed(1);
-  const cls=i>=5?'collapsible-row hidden':'';
-  const rkStyle=i===0?'background:var(--red);color:#fff;':i===1?'background:#9ca3af;color:#fff;':i===2?'background:#d97706;color:#fff;':'background:var(--surface3);color:var(--soft);';
-  ptb.innerHTML+=`<tr class="${cls}"><td class="c"><span class="prank" style="${rkStyle}">${i+1}</span></td>
-    <td><div class="prod-cell"><div>
-      <div class="prod-cell-name">${name}</div>
-      ${!hc_p.includes('Product ID')?`<div class="prod-cell-sku">${pid}</div>`:''}
-      ${bundle&&!hc_p.includes('Bundle')?'<div class="bundle-tag">[Bundle] Bundle</div>':''}
-    </div></div></td>
-    <td class="r" style="font-weight:700;color:${bundle?'var(--purple)':'var(--ink)'};">$${Math.round(gmv).toLocaleString()}</td>
-    <td><div class="gmv-bar-wrap"><div class="gmv-bar" style="width:${barPct}%;background:${bundle?'var(--purple)':i<3?'var(--red)':'var(--border2)'};"></div></div></td>
-    <td class="c"><span style="font-size:11px;font-weight:600;color:${parseFloat(pct)>=20?'var(--red)':parseFloat(pct)>=10?'var(--amber)':'var(--soft)'};">${pct}%</span></td>
-    ${!hc_p.includes('Orders')?`<td class="r">${orders}</td>`:''}
-    ${!hc_p.includes('GMV Last Month')?`<td class="c">${momBadge(gmv,lastGmv)}</td>`:''}
-    </tr>`;
-});
+/* Sample products - named function */
+function buildSampleProducts(){
+  const spg=document.getElementById('sample-products');
+  spg.innerHTML='';
+  D.sample_products.forEach(([name,img,s,tgt,reached])=>{
+    s=parseNum(s);tgt=parseNum(tgt);
+    const pct=tgt?Math.min(100,Math.round(s/tgt*100)):0;
+    const bc=pct>=100?'var(--green)':pct>=70?'var(--amber)':'var(--blue)';
+    spg.innerHTML+=`<div class="prod-card">
+      <img class="prod-img" src="${img}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" alt="">
+      <div class="prod-img-fallback" style="display:none;background:var(--blue);">${name[0]}</div>
+      <div class="prod-info">
+        <div class="prod-name">${name}</div>
+        <div class="prod-prog-labels"><span style="font-weight:600;color:var(--ink);">${s.toLocaleString()} sent</span><span>Target: ${tgt.toLocaleString()}</span></div>
+        <div class="prod-prog-track"><div class="prod-prog-bar" style="width:${pct}%;background:${bc};"></div></div>
+        <div class="prod-prog-pct" style="color:${bc};">${pct}% of target${reached?'':' - '+(tgt-s)+' remaining'}</div>
+        ${reached?`<div class="prod-goal-date prod-goal-reached">✓ Target reached ${reached}</div>`:'<div class="prod-goal-date prod-goal-pending">Target not yet reached</div>'}
+      </div></div>`;
+  });
+}
+buildSampleProducts();
 
-/* Flat fee */
-const fftb=document.getElementById('flatfee-tbody');
-D.flat_fee.forEach(([handle,month,vids,pay,cpv,gmv,notes])=>{
-  fftb.innerHTML+=`<tr><td><span class="tcreator">${handle}</span></td>
-    <td><span class="tdate">${month}</span></td>
-    ${!hc_f.includes('Videos')?`<td class="r">${vids}</td>`:''}
-    ${!hc_f.includes('Payment')?`<td class="r">$${pay.toLocaleString()}</td>`:''}
-    ${!hc_f.includes('Cost/Vid')?`<td class="r">$${cpv}/vid</td>`:''}
-    ${!hc_f.includes('GMV')?`<td class="r">${gmv>0?'$'+gmv.toLocaleString():' - '}</td>`:''}
-    ${!hc_f.includes('Notes')?`<td style="font-size:11px;color:var(--soft);font-style:italic;">${notes}</td>`:''}
-    </tr>`;
-});
+/* Flat fee - named function + ROI row highlight + @ prefix */
+function buildFlatFee(){
+  const fftb=document.getElementById('flatfee-tbody');
+  fftb.innerHTML='';
+  D.flat_fee.forEach(([handle,month,vids,pay,cpv,gmv,notes])=>{
+    const h=atHandle(handle);
+    pay=parseNum(pay);gmv=parseNum(gmv);cpv=parseNum(cpv);vids=parseNum(vids);
+    const isPositiveRoi=gmv>0&&gmv>pay;
+    const rowClass=isPositiveRoi?'roi-positive':'';
+    fftb.innerHTML+=`<tr class="${rowClass}"><td><span class="tcreator">${h}</span></td>
+      <td><span class="tdate">${month}</span></td>
+      ${!hc_f.includes('Videos')?`<td class="r">${vids}</td>`:''}
+      ${!hc_f.includes('Payment')?`<td class="r">$${pay.toLocaleString()}</td>`:''}
+      ${!hc_f.includes('Cost/Vid')?`<td class="r">$${cpv}/vid</td>`:''}
+      ${!hc_f.includes('GMV')?`<td class="r">${gmv>0?'$'+gmv.toLocaleString()+`${isPositiveRoi?' ✓':''}`:'—'}</td>`:''}
+      ${!hc_f.includes('Notes')?`<td style="font-size:11px;color:var(--soft);font-style:italic;">${notes||''}</td>`:''}
+      </tr>`;
+  });
+}
+buildFlatFee();
 
 /* ── INSIGHTS ─────────────────────────────────────────────── */
 
@@ -1794,31 +2085,37 @@ D.flat_fee.forEach(([handle,month,vids,pay,cpv,gmv,notes])=>{
   if(el) el.innerHTML=`${momPct?`Samples sent are up <strong>${momPct}%</strong> vs last month (${lastMonth} → <strong>${sent}</strong>). `:''}Of <strong>${sent} samples sent</strong>, <strong>${posted} creators posted</strong> (${postRate}% post rate) and <strong>${conv} converted to sales</strong>, averaging <strong>$${avgGmv} GMV per converting creator</strong>. The full conversion window is 4–6 weeks — the majority of impact from this cohort is still ahead.${stillPending>0?` Sending activation nudges to the <strong>${stillPending} sampled creators who haven't posted yet</strong> is the highest-ROI action right now.`:''}`;
 })();
 
-/* Products insight */
-(function(){
-  const totalGMV_p=D.products.reduce((s,[,,,,g])=>s+g,0);
+/* Products insight - named function */
+function buildProductsInsight(){
+  const totalGMV_p=D.products.reduce((s,[,,,,g])=>s+parseNum(g),0);
+  if(!totalGMV_p)return;
   const top1=D.products[0];
   const top1Name=top1[0].split('|')[0].split('-')[0].trim();
-  const top1Pct=(top1[4]/totalGMV_p*100).toFixed(0);
+  const top1Pct=(parseNum(top1[4])/totalGMV_p*100).toFixed(0);
   const bundles=D.products.filter(p=>p[2]);
-  const bundleGMV_p=bundles.reduce((s,p)=>s+p[4],0);
+  const bundleGMV_p=bundles.reduce((s,p)=>s+parseNum(p[4]),0);
   const bundlePct=(bundleGMV_p/totalGMV_p*100).toFixed(0);
   const el=document.getElementById('products-insight-text');
-  if(el) el.innerHTML=`The <strong>${top1Name}</strong> continues to be the hero SKU, driving <strong>${top1Pct}% of total product GMV</strong> — a strong signal that creator content is well-aligned with the bestselling product. Bundle products account for <strong>${bundlePct}% of GMV</strong>, demonstrating solid upsell momentum. Expanding creator briefs to feature bundle options more prominently — particularly the Trio + Face Towel pack — is a clear lever to grow average order value heading into May.`;
-})();
+  if(el) el.innerHTML=`The <strong>${top1Name}</strong> continues to be the hero SKU, driving <strong>${top1Pct}% of total product GMV</strong> — a strong signal that creator content is well-aligned with the bestselling product. Bundle products account for <strong>${bundlePct}% of GMV</strong>, demonstrating solid upsell momentum. Expanding creator briefs to feature bundle options more prominently is a clear lever to grow average order value heading into next month.`;
+}
+buildProductsInsight();
 
-/* Flat-fee insight */
-(function(){
-  const totalPay=D.flat_fee.reduce((s,r)=>s+r[3],0);
-  const totalGmvFF=D.flat_fee.reduce((s,r)=>s+r[5],0);
-  const posted=D.flat_fee.filter(r=>r[5]>0).length;
+/* Init sortable tables */
+makeTableSortable();
+
+/* Flat-fee insight - named function */
+function buildFlatFeeInsight(){
+  const totalPay=D.flat_fee.reduce((s,r)=>s+parseNum(r[3]),0);
+  const totalGmvFF=D.flat_fee.reduce((s,r)=>s+parseNum(r[5]),0);
+  const posted=D.flat_fee.filter(r=>parseNum(r[5])>0).length;
   const total=D.flat_fee.length;
   const pending=total-posted;
-  const earners=D.flat_fee.filter(r=>r[5]>0);
-  const bestCreator=earners.length?earners.sort((a,b)=>b[5]-a[5])[0][0]:'';
+  const earners=D.flat_fee.filter(r=>parseNum(r[5])>0);
+  const bestCreator=earners.length?earners.sort((a,b)=>parseNum(b[5])-parseNum(a[5]))[0][0]:'';
   const el=document.getElementById('flatfee-insight-text');
-  if(el) el.innerHTML=`<strong>$${totalPay.toLocaleString()} committed</strong> across ${total} flat-fee creators, with <strong>${posted} already generating GMV</strong>${bestCreator?` — <strong>${bestCreator}</strong> leading the pack`:''} and <strong>${pending} videos still pending</strong>. The flat-fee programme is a strong complement to commission activity, guaranteeing content publication regardless of organic performance. Chasing the ${pending} pending posts this week is a direct path to unlocking GMV that's already been paid for — a high-priority follow-up action.`;
-})();
+  if(el) el.innerHTML=`<strong>$${totalPay.toLocaleString()} committed</strong> across ${total} flat-fee creators, with <strong>${posted} already generating GMV</strong>${bestCreator?` — <strong>${atHandle(bestCreator)}</strong> leading the pack`:''} and <strong>${pending} ${pending===1?'video':'videos'} still pending</strong>. The flat-fee programme is a strong complement to commission activity, guaranteeing content publication regardless of organic performance. Chasing the ${pending} pending post${pending===1?'':'s'} this week is a direct path to unlocking GMV that's already been paid for — a high-priority follow-up action.`;
+}
+buildFlatFeeInsight();
 
 
 /* Paid Ads */
@@ -1893,27 +2190,61 @@ D.flat_fee.forEach(([handle,month,vids,pay,cpv,gmv,notes])=>{
 })();
 
 /* Trends chart */
-document.getElementById('trend-sub').textContent='Current month projected EOMonth: ~$'+D.trends_projected.toLocaleString();
-const tLabels=[...D.trends.map(t=>t[0]),'Projected'];
-const tColors=[...D.trends.map(t=>t[2]===true||t[2]==='true'?'rgba(10,158,131,0.4)':'#0a9e83'),'rgba(26,111,212,0.18)'];
-const tBorders=[...D.trends.map(()=>'transparent'),'#1a6fd4'];
-const tData=[...D.trends.map(t=>t[1]),D.trends_projected];
-new Chart(document.getElementById('trendChart'),{
-  type:'bar',
-  data:{labels:tLabels,datasets:[{
-    label:'GMV',data:tData,backgroundColor:tColors,
-    borderColor:tBorders,borderWidth:tBorders.map(b=>b==='transparent'?0:2),
-    borderRadius:4,borderSkipped:false
-  }]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a1a2e',titleColor:'#9ca3af',bodyColor:'#fff',padding:8,cornerRadius:6,
-      callbacks:{label:c=>c.label==='Projected'?` Projected EOMonth: ~$${c.raw.toLocaleString()}`:`GMV: $${c.raw.toLocaleString()}`}}},
-    scales:{
-      x:{grid:{display:false},ticks:{font:{family:'DM Sans',size:10},color:'#6b7280',autoSkip:false}},
-      y:{grid:{color:'rgba(0,0,0,.04)'},min:0,suggestedMax:Math.ceil(Math.max(...tData)*1.15/100)*100,ticks:{callback:v=>'$'+(v>=1000?Math.round(v/1000)+'K':v),font:{family:'DM Sans',size:10},color:'#6b7280'}}
-    }
+/* Trends chart - respects current_week===0 (month closed) */
+(function(){
+  const isClosed=(_cwNum===0);
+  const tLabels=D.trends.map(t=>t[0]);
+  let tData=D.trends.map(t=>t[1]);
+  let tColors, tBorders, tBorderWidths;
+  const legend=document.getElementById('trend-legend');
+
+  if(isClosed){
+    // Month closed: all bars are closed months - older = pale green, current = dark green
+    const n=tLabels.length;
+    tColors=D.trends.map((t,i)=>i===n-1?'#0a9e83':'rgba(10,158,131,0.35)');
+    tBorders=D.trends.map(()=>'transparent');
+    tBorderWidths=D.trends.map(()=>0);
+    legend.innerHTML=`
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--soft);"><div style="width:12px;height:12px;border-radius:2px;background:#0a9e83;"></div>Current month (closed)</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--soft);"><div style="width:12px;height:12px;border-radius:2px;background:rgba(10,158,131,0.35);"></div>Prior months</div>`;
+  } else {
+    // Month in progress: add projected bar
+    tLabels.push('Projected');
+    tData=[...D.trends.map(t=>t[1]),D.trends_projected];
+    const n=D.trends.length;
+    tColors=[...D.trends.map((t,i)=>{
+      if(t[2]===true||t[2]==='true')return'rgba(10,158,131,0.4)'; // current partial
+      return i===n-1?'#0a9e83':'rgba(10,158,131,0.35)'; // prior months pale
+    }),'rgba(26,111,212,0.18)'];
+    tBorders=[...D.trends.map(()=>'transparent'),'#1a6fd4'];
+    tBorderWidths=[...D.trends.map(()=>0),2];
+    legend.innerHTML=`
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--soft);"><div style="width:12px;height:12px;border-radius:2px;background:#0a9e83;"></div>Closed month</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--soft);"><div style="width:12px;height:12px;border-radius:2px;background:rgba(10,158,131,0.4);"></div>Current month (partial)</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--soft);"><div style="width:12px;height:12px;border-radius:2px;background:rgba(26,111,212,0.2);border:1.5px dashed #1a6fd4;"></div>Projected EOMonth</div>`;
   }
-});
+
+  document.getElementById('trend-sub').textContent=isClosed
+    ?`Month closed — total GMV: $${D.trends[D.trends.length-1][1].toLocaleString()}`
+    :`Current month projected EOMonth: ~$${D.trends_projected.toLocaleString()}`;
+
+  new Chart(document.getElementById('trendChart'),{
+    type:'bar',
+    data:{labels:tLabels,datasets:[{
+      label:'GMV',data:tData,backgroundColor:tColors,
+      borderColor:tBorders,borderWidth:tBorderWidths,
+      borderRadius:4,borderSkipped:false
+    }]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a1a2e',titleColor:'#9ca3af',bodyColor:'#fff',padding:8,cornerRadius:6,
+        callbacks:{label:c=>c.label==='Projected'?` Projected EOMonth: ~$${c.raw.toLocaleString()}`:`GMV: $${c.raw.toLocaleString()}`}}},
+      scales:{
+        x:{grid:{display:false},ticks:{font:{family:'DM Sans',size:10},color:'#6b7280',autoSkip:false}},
+        y:{grid:{color:'rgba(0,0,0,.04)'},min:0,suggestedMax:Math.ceil(Math.max(...tData)*1.15/100)*100,ticks:{callback:v=>'$'+(v>=1000?Math.round(v/1000)+'K':v),font:{family:'DM Sans',size:10},color:'#6b7280'}}
+      }
+    }
+  });
+})();
 
 /* Summary - fully data-driven from real data fields */
 (function(){
