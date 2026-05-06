@@ -236,6 +236,15 @@ footer{background:#fff;border-top:1px solid var(--border);padding:20px 28px;disp
 .roi-strong{background:var(--green-dim);color:var(--green);}
 .roi-ok{background:var(--amber-dim);color:var(--amber);}
 .roi-weak{background:var(--red-dim);color:var(--red);}
+tr.roi-positive{background:#f0fdf4;}
+tr.roi-positive:hover{background:#dcfce7;}
+tr.roi-positive td{color:var(--green)!important;}
+tr.roi-positive td.r{color:var(--green)!important;}
+th.sortable{cursor:pointer;user-select:none;}
+th.sortable:hover{color:var(--ink);}
+th.sortable::after{content:' ⇅';font-size:8px;color:var(--muted);opacity:.5;}
+th.sortable.asc::after{content:' ↑';color:var(--blue);opacity:1;}
+th.sortable.desc::after{content:' ↓';color:var(--blue);opacity:1;}
 </style>
 </head>
 <body>
@@ -1025,6 +1034,7 @@ const D = {
       "70"
     ]
   ],
+  "hidden_sections": [],
   "hidden_cols": {
     "creators_cols": [],
     "videos_cols": [],
@@ -1226,8 +1236,8 @@ const D = {
   <div class="creator-grid" id="creator-cards"></div>
   <div class="sub-label">Creators 6-20</div>
   <div class="table-wrap">
-    <table class="vtable">
-      <thead><tr><th>#</th><th>Creator</th><th>Type</th><th class="r">GMV</th><th class="r">Orders</th><th class="r">Product Views</th><th class="r">GPM</th><th class="r">Videos</th><th class="r">Commission</th></tr></thead>
+    <table class="vtable" id="creators-table">
+      <thead><tr><th>#</th><th>Creator</th><th>Type</th><th class="r sortable" data-col="3" data-table="creators-table">GMV</th><th class="r sortable" data-col="4" data-table="creators-table">Orders</th><th class="r sortable" data-col="5" data-table="creators-table">Videos</th><th class="r sortable" data-col="6" data-table="creators-table">Commission</th></tr></thead>
       <tbody id="creators-tbody"></tbody>
     </table>
   </div>
@@ -1242,8 +1252,8 @@ const D = {
   <div class="top5-grid" id="video-cards"></div>
   <div class="sub-label">Videos 6-20</div>
   <div class="table-wrap">
-    <table class="vtable">
-      <thead><tr><th>#</th><th>Creator</th><th>Type</th><th>Caption</th><th>Posted</th><th class="r">GMV</th><th class="r">Orders</th><th class="r">Views</th><th class="r">GPM</th><th></th></tr></thead>
+    <table class="vtable" id="videos-table">
+      <thead><tr><th>#</th><th>Creator</th><th>Type</th><th>Caption</th><th>Posted</th><th class="r sortable" data-col="5" data-table="videos-table">GMV</th><th class="r sortable" data-col="6" data-table="videos-table">Orders</th><th class="r sortable" data-col="7" data-table="videos-table">Views</th><th class="r sortable" data-col="8" data-table="videos-table">GPM</th><th></th></tr></thead>
       <tbody id="videos-tbody"></tbody>
     </table>
   </div>
@@ -1283,8 +1293,8 @@ const D = {
   <div class="sec-title" id="flatfee-title"></div>
   <div class="sec-sub">Manual entries. Cost per video = total payment / videos.</div>
   <div class="table-wrap">
-    <table class="fftable">
-      <thead><tr><th>Creator Handle</th><th>Month</th><th class="r">Videos</th><th class="r">Total Payment</th><th class="r">Cost / Video</th><th class="r">GMV Generated</th><th>Notes</th></tr></thead>
+    <table class="fftable" id="flatfee-table">
+      <thead><tr><th>Creator Handle</th><th>Month</th><th class="r sortable" data-col="2" data-table="flatfee-table">Videos</th><th class="r sortable" data-col="3" data-table="flatfee-table">Total Payment</th><th class="r sortable" data-col="4" data-table="flatfee-table">Cost / Video</th><th class="r sortable" data-col="5" data-table="flatfee-table">GMV Generated</th><th>Notes</th></tr></thead>
       <tbody id="flatfee-tbody"></tbody>
     </table>
   </div>
@@ -1394,9 +1404,24 @@ const obs=new IntersectionObserver(entries=>{
     document.querySelector(`.nav-link[onclick="navTo('${en.target.id}',event)"]`)?.classList.add('active');
   }});
 },{threshold:0.15,rootMargin:'-85px 0px -55% 0px'});
+/* Hide sections based on hidden_sections data field */
+(function(){
+  const hs=D.hidden_sections||[];
+  const sectionMap={kpi:'kpi',creators:'creators',videos:'videos',samples:'samples',products:'products',flatfee:'flatfee',paidpromo:'paidpromo',trends:'trends',summary:'summary'};
+  hs.forEach(sec=>{
+    const el=document.getElementById(sectionMap[sec]||sec);
+    if(el)el.style.display='none';
+    // Also hide corresponding nav link
+    const navLink=document.querySelector(`.nav-link[onclick*="'${sectionMap[sec]||sec}'"]`);
+    if(navLink)navLink.style.display='none';
+  });
+})();
+
 ['overview','kpi','creators','videos','samples','products','flatfee','paidpromo','trends','summary'].forEach(id=>{
   const el=document.getElementById(id);if(el)obs.observe(el);
 });
+function atHandle(h){h=String(h||'').trim();return h&&!h.startsWith('@')?'@'+h:h;}
+function parseNum(v){if(v===null||v===undefined||v==='')return 0;return parseFloat(String(v).replace(/[$,]/g,''))||0;}
 function toggleTable(name,label){
   const rows=document.querySelectorAll(`#${name}-tbody .collapsible-row`);
   const btn=document.getElementById(`${name}-btn`);
@@ -1619,6 +1644,7 @@ if(hc_c.length){
   }
 }
 D.creators.forEach(([rank,name,handle,type,gmv,orders,views,gpm,vids,comm],i)=>{
+  const h=atHandle(handle);
   const av=AV[i%5];
   const initials=name.split(' ').map(w=>w[0]).slice(0,2).join('');
   const tag=type==='Flat-Fee'?'<span class="tag-flat">Flat-Fee</span>':'<span class="tag-comm">Commission</span>';
@@ -1628,25 +1654,23 @@ D.creators.forEach(([rank,name,handle,type,gmv,orders,views,gpm,vids,comm],i)=>{
     ccGrid.innerHTML+=`<div class="ccard">
       <div class="crank" style="background:${rkBg};color:${rkCol};">${rank}</div>
       <div class="ccard-top"><div class="cavatar" style="color:${av.c};border-color:${av.b};background:${av.bg};">${initials}</div>
-      <div><div class="cname">${name}</div><div class="chandle">${handle}</div></div></div>
+      <div><div class="cname">${name}</div><div class="chandle">${h}</div></div></div>
       ${tag}
       <div class="cstats">
         ${!hc_c.includes('GMV')?`<div><div class="cstat-label">GMV</div><div class="cstat-val">${gmv}</div></div>`:''}
         ${!hc_c.includes('Orders')?`<div><div class="cstat-label">Orders</div><div class="cstat-val">${orders}</div></div>`:''}
-        ${!hc_c.includes('Views')?`<div><div class="cstat-label">Views</div><div class="cstat-val">${views}</div></div>`:''}
-        ${!hc_c.includes('GPM')?`<div><div class="cstat-label">GPM</div><div class="cstat-val">${gpm}</div></div>`:''}
+
         ${!hc_c.includes('Videos')?`<div><div class="cstat-label">Videos</div><div class="cstat-val">${vids}</div></div>`:''}
         ${!hc_c.includes('Commission')?`<div><div class="cstat-label">Commission</div><div class="cstat-val">${comm}</div></div>`:''}
       </div></div>`;
   } else {
     const cls=i>=9?'collapsible-row hidden':'';
     ctb.innerHTML+=`<tr class="${cls}"><td><span class="trank">${rank}</span></td>
-      <td><span class="tcreator">${handle}</span><br><span style="font-size:10px;color:var(--soft);">${name}</span></td>
+      <td><span class="tcreator">${h}</span><br><span style="font-size:10px;color:var(--soft);">${name}</span></td>
       <td>${tag}</td>
       ${!hc_c.includes('GMV')?`<td class="gmv">${gmv}</td>`:''}
       ${!hc_c.includes('Orders')?`<td class="r">${orders}</td>`:''}
-      ${!hc_c.includes('Views')?`<td class="r">${views}</td>`:''}
-      ${!hc_c.includes('GPM')?`<td class="r">${gpm}</td>`:''}
+
       ${!hc_c.includes('Videos')?`<td class="r">${vids}</td>`:''}
       ${!hc_c.includes('Commission')?`<td class="r">${comm}</td>`:''}
       </tr>`;
@@ -1657,6 +1681,7 @@ D.creators.forEach(([rank,name,handle,type,gmv,orders,views,gpm,vids,comm],i)=>{
 const vcGrid=document.getElementById('video-cards');
 const vtb=document.getElementById('videos-tbody');
 D.videos.forEach(([rank,handle,type,caption,date,gmv,orders,views,gpm,url,thumb],i)=>{
+  const vh=atHandle(handle);
   const tag=type==='Flat-Fee'?'<span class="tag-flat">Flat-Fee</span>':'<span class="tag-comm">Commission</span>';
   if(i<5){
     vcGrid.innerHTML+=`<div class="vcard">
@@ -1666,7 +1691,7 @@ D.videos.forEach(([rank,handle,type,caption,date,gmv,orders,views,gpm,url,thumb]
         <div class="vrank" style="background:${i===0?'var(--red)':'#9ca3af'};">${rank}</div>
       </div>
       <div class="vbody">
-        <div class="vcreator-row"><span class="vcreator">${handle}</span>${tag}</div>
+        <div class="vcreator-row"><span class="vcreator">${vh}</span>${tag}</div>
         <div class="vtitle">${caption}</div>
         <div class="vstats">
           ${!hc_v.includes('GMV')?`<div><div class="vstat-label">GMV</div><div class="vstat-val" style="color:var(--red);">${gmv}</div></div>`:''}
@@ -1679,7 +1704,7 @@ D.videos.forEach(([rank,handle,type,caption,date,gmv,orders,views,gpm,url,thumb]
   } else {
     const cls=i>=9?'collapsible-row hidden':'';
     vtb.innerHTML+=`<tr class="${cls}"><td><span class="trank">${rank}</span></td>
-      <td><span class="tcreator">${handle}</span></td><td>${tag}</td>
+      <td><span class="tcreator">${vh}</span></td><td>${tag}</td>
       <td><span class="ttitle">${caption}</span></td>
       <td><span class="tdate"> ${date}</span></td>
       <td class="gmv">${gmv}</td><td class="r">${orders}</td><td class="r">${views}</td><td class="r">${gpm}</td>
@@ -1762,9 +1787,11 @@ D.products.forEach(([name,pid,bundle,gmv,lastGmv,orders],i)=>{
 /* Flat fee */
 const fftb=document.getElementById('flatfee-tbody');
 D.flat_fee.forEach(([handle,month,vids,pay,cpv,gmv,notes])=>{
+  const fh=atHandle(handle);
+  pay=parseNum(pay);gmv=parseNum(gmv);cpv=parseNum(cpv);vids=parseNum(vids);
   const isPositiveRoi=gmv>0&&gmv>pay;
   const rowClass=isPositiveRoi?'roi-positive':'';
-  fftb.innerHTML+=`<tr class="${rowClass}"><td><span class="tcreator">${handle}</span></td>
+  fftb.innerHTML+=`<tr class="${rowClass}"><td><span class="tcreator">${fh}</span></td>
     <td><span class="tdate">${month}</span></td>
     ${!hc_f.includes('Videos')?`<td class="r">${vids}</td>`:''}
     ${!hc_f.includes('Payment')?`<td class="r">$${pay.toLocaleString()}</td>`:''}
@@ -1774,6 +1801,31 @@ D.flat_fee.forEach(([handle,month,vids,pay,cpv,gmv,notes])=>{
     </tr>`;
 });
 
+
+/* Sortable tables */
+(function(){
+  document.querySelectorAll('th.sortable').forEach(function(th){
+    th.addEventListener('click',function(){
+      var tableId=th.dataset.table;
+      var col=parseInt(th.dataset.col);
+      var tbody=document.querySelector('#'+tableId+' tbody');
+      if(!tbody)return;
+      var isAsc=th.classList.contains('asc');
+      document.querySelectorAll('#'+tableId+' th.sortable').forEach(function(h){h.classList.remove('asc','desc');});
+      th.classList.add(isAsc?'desc':'asc');
+      var dir=isAsc?-1:1;
+      var rows=Array.from(tbody.querySelectorAll('tr'));
+      rows.sort(function(a,b){
+        var av=(a.cells[col]?a.cells[col].textContent:'').replace(/[$,% ]/g,'').trim();
+        var bv=(b.cells[col]?b.cells[col].textContent:'').replace(/[$,% ]/g,'').trim();
+        var an=parseFloat(av),bn=parseFloat(bv);
+        if(!isNaN(an)&&!isNaN(bn))return(an-bn)*dir;
+        return av.localeCompare(bv)*dir;
+      });
+      rows.forEach(function(r){tbody.appendChild(r);});
+    });
+  });
+})();
 
 /* Paid Ads */
 (function(){
